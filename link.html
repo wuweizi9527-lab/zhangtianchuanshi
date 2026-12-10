@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>登录器公告</title>
+<style>
+/* 全局：适配登录器公告小窗口(578x283)，无滚动条、无溢出 */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+body {
+    width: 578px;
+    height: 283px;
+    background-color: #07030a;
+    font-size: 14px;
+    color: #e8d5b0;
+    font-family: "宋体", Arial;
+}
+a:link, a:active, a:visited { color: #d8b06a; text-decoration: none; }
+a:hover { color: #ffe9b0; text-decoration: underline; }
+
+/* 字体颜色（掌天传世：金 / 酒红主题） */
+.style28 { color: #f5ead4; }
+.style29 { color: #f5ead4; }
+.STYLE40 { color: #f5ead4; }
+.STYLE41 { color: #c8a052; }
+.STYLE43 { font-weight: bold; color: #ffcc66; }
+.STYLE46 { font-weight: bold; color: #ff5555; }
+.STYLE51 { color: #ff6a6a; }
+
+/* 外框：左侧立绘 + 右侧公告清单 */
+.wrap {
+    width: 100%;
+    height: 283px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background-color: #07030a;
+}
+.wrap > tbody > tr > td { padding: 0; }
+
+/* 立绘掌天神武.png（758x1344）：按 283px 高换算 = 160px 宽，严格等比、不裁切 */
+.pic {
+    width: 160px;
+    text-align: center;
+    vertical-align: top;
+    padding: 0;
+}
+.pic img {
+    display: block;
+    position: relative;   /* z-index 兜底：老 IE 里公告文字溢出也盖不到立绘 */
+    z-index: 2;
+    width: 160px;
+    height: 283px;
+}
+
+/* 右侧：9 条公告单列排布 + 底部跑马灯，行高固定不依赖百分比高度传递 */
+.wrap > tbody > tr > td.info {
+    vertical-align: top;
+    padding: 0 4px 0 12px;   /* 与立绘之间留 12px 缝隙，不紧贴 */
+}
+.list {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: auto;
+}
+.list > tbody > tr > td { padding: 0; }
+.row {
+    height: 28px;
+    line-height: 28px;
+    font-size: 14px;
+    white-space: nowrap;
+    vertical-align: middle;
+    padding: 0;
+}
+.row img.bullet { width: 8px; height: 8px; vertical-align: middle; margin-right: 4px; }
+.row img.tag   { width: 26px; height: 14px; vertical-align: middle; margin-left: 4px; }
+
+/* 暂未开放提示浮层（对齐 index.html 的 toast，绝对定位兼容老内核） */
+.soon-toast {
+    position: absolute;
+    left: 50%;
+    bottom: 34px;
+    margin-left: -100px;
+    width: 200px;
+    display: none;
+    z-index: 99;
+    background-color: #2a0f14;
+    border: 1px solid #d4af37;
+    color: #f2d98a;
+    font-size: 12px;
+    line-height: 17px;
+    text-align: center;
+    padding: 7px 9px;
+}
+.soon-toast.show { display: block; }
+
+/* 跑马灯：底部 31px 高（9 行公告 x28px + 31px = 283px 恰好铺满） */
+.t-mq {
+    height: 31px;
+    line-height: 31px;
+    border-top: 1px solid #4a2a20;
+    text-align: center;
+}
+.t-mq td {
+    height: 31px;
+    line-height: 31px;
+    padding: 0;
+    font-size: 0;
+}
+/* 公告无缝滚动：文字一开始就贴着歌词格右侧，连续左滚、没有空白等待 */
+.mq-box {
+    display: block;
+    position: relative;   /* 关键：老 IE 的 overflow:hidden 需父级定位才裁切子元素 */
+    zoom: 1;              /* 触发 hasLayout，IE6/7 的裁切才生效 */
+    width: 100%;
+    height: 31px;
+    line-height: 31px;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 14px;
+    color: #f5ead4;
+}
+.mq-track {
+    display: block;
+    margin-left: 0;       /* 用 margin 左移，留在普通流里，老 IE 裁切最可靠 */
+    white-space: nowrap;
+}
+.mq-seg {
+    display: inline-block;
+    white-space: nowrap;
+    padding-right: 48px;   /* 两份文案之间的间隔 */
+}
+
+/* 底部行内分栏：左侧一小格显示当前歌词，右侧公告跑马灯照常滚动（不挡立绘） */
+.bottom-row {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+}
+.bottom-row td {
+    height: 31px;
+    line-height: 31px;
+    padding: 0;
+    font-size: 0;
+    vertical-align: top;
+}
+.bottom-row td.lrc-cell {
+    width: 110px;
+    background-color: #160a0e;
+    border-right: 1px solid #4a2a20;
+    text-align: center;
+    vertical-align: middle;
+    overflow: hidden;
+}
+.bottom-row td.mq-cell { overflow: hidden; }   /* 老 IE 双保险 */
+/* 歌词：11px 金字，最多两行，始终待在公告左侧这一小格内 */
+.lrc-bar {
+    display: block;
+    position: relative;   /* 盖住溢出的公告文字，歌词始终可读 */
+    z-index: 3;
+    width: 110px;
+    overflow: hidden;
+    color: #ffcc66;
+    font-size: 11px;
+    line-height: 13px;
+    text-align: center;
+}
+.lrc-bar span { display: block; line-height: 13px; }
+.lrc-bar.one span { line-height: 31px; }  /* 单行撑满 31px 格、垂直居中 */
+.lrc-bar.two  { padding-top: 2px; }    /* 两行 26px，上下各留 2px */
+.lrc-bar.idle { color: #8a6a3a; }      /* 未播放时的暗金占位 */
+/* 播放按钮浮在立绘左上角，不占文档流 */
+.music-btn {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 22px;
+    height: 22px;
+    line-height: 20px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: Arial, "宋体";
+    color: #8a6a3a;
+    background-color: #1a0f0a;
+    border: 1px solid #6b4a20;
+    z-index: 10;
+}
+.music-btn.on {
+    color: #ffcc66;
+    border-color: #d4af37;
+    background-color: #3a2208;
+}
+</style>
+</head>
+<body oncontextmenu="return false;" onselectstart="return false;" scroll="no" style="position:relative;">
+
+<div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="播放主题战歌">♪</div>
+<table class="wrap">
+  <tbody>
+  <tr>
+    <td class="pic"><img src="掌天神武.png" border="0" alt=""></td>
+
+    <td class="info">
+      <table class="list" cellspacing="0" cellpadding="0">
+        <tbody>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="style28">新区:<span class="STYLE43">掌天传世 封测中</span></span></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="STYLE40">比例:<span class="STYLE46">1:1 不谈比例免开尊口</span></span></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <font color="#FFFFFF">复古传世 </font><font color="#FF69B4">长久耐玩 绝对独家</font></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <a href="javascript:void(0)" onclick="return showSoon()">点击进入在线充值元宝</a><img class="tag" src="Link/New.gif" alt=""></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="style28">当前状态:<span class="STYLE41">封测进行中 敬请期待</span></span></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> 重回传世 燃烧激情 <img class="tag" src="Link/New.gif" alt=""></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="STYLE41">复古玩法.公平公正</span> <img class="tag" src="Link/New.gif" alt=""></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> 警告:使用辅助一律封号<img class="tag" src="Link/New.gif" alt=""></td>
+        </tr>
+        <tr>
+          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> 安全无毒 误报请忽略<img class="tag" src="Link/New.gif" alt=""></td>
+        </tr>
+        <tr class="t-mq">
+          <td align="center" valign="middle">
+            <table class="bottom-row" cellspacing="0" cellpadding="0" border="0">
+              <tbody><tr>
+                <td class="lrc-cell" valign="middle"><div class="lrc-bar idle one" id="lrcBar"><span id="lrcText">♪ 主题战歌</span></div></td>
+                <td class="mq-cell" align="center" valign="middle"><div class="mq-box" id="mqNotice" onmouseover="mqPause()" onmouseout="mqResume()"><div class="mq-track" id="mqTrack"><span class="mq-seg" id="mqSeg1"><span class="style29">【公告】:<span class="style28">掌天传世 · 封测进行中 绝对公平 永不关闭 绝对人气 绝对激情......</span></span></span><span class="mq-seg"><span class="style29">【公告】:<span class="style28">掌天传世 · 封测进行中 绝对公平 永不关闭 绝对人气 绝对激情......</span></span></span></div></div></td>
+              </tr></tbody>
+            </table>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </td>
+  </tr>
+  </tbody>
+</table>
+<!-- 纯手动播放：页面加载后完全不出声，只有点 ♪ 按钮才开始 -->
+<audio id="bgMusic" src="掌天神武主题曲.mp3" loop preload="auto"></audio>
+<script type="text/javascript">
+var bgAudio = document.getElementById("bgMusic");
+var musicBtn = document.getElementById("musicBtn");
+var lrcBar = document.getElementById("lrcBar");
+var lrcTextNode = document.getElementById("lrcText");
+var isPlaying = false;
+var userPaused = false;   /* 用户按了暂停；纯手动播放，加载时不触发任何播放 */
+/* 歌词按《掌天神武》SRT 时间轴同步，与主站 index.html 同源 */
+var lyricsData = [
+    {time: 0, text: "(前奏)"},
+    {time: 15, text: "拨号音响了 兄弟上线了"},
+    {time: 17.92, text: "掌天神武 开天"},
+    {time: 21.12, text: "木剑布衣 落霞岛的海风"},
+    {time: 24, text: "一把火球 烧红年少的梦"},
+    {time: 27.12, text: "网吧的灯 照着通宵的脸"},
+    {time: 30.32, text: "中州城门口 谁在喊我名"},
+    {time: 33.96, text: "尸王殿的尸王 拖着铁链响"},
+    {time: 37.2, text: "将军殿的尸霸 一吼震塌梁"},
+    {time: 40.44, text: "机关洞的巨兽 守着青铜门"},
+    {time: 43.32, text: "进图容易 出去全靠命硬扛"},
+    {time: 46.16, text: "红名怕什么 爆了装备再打"},
+    {time: 52.64, text: "打不过就摇人 满屏都是兄弟啊"},
+    {time: 59.92, text: "掌天神武 掌天神武"},
+    {time: 63.2, text: "一刀开天 谁敢挡我路"},
+    {time: 66.4, text: "掌天神武 掌天神武"},
+    {time: 69.28, text: "通天九层 铁血魔城 一路杀出"},
+    {time: 72.88, text: "掌天神武 掌天神武"},
+    {time: 75.76, text: "那年那夜那兄弟 一个都不许输"},
+    {time: 79, text: "今晚八点 中州集合 战鼓擂如雷"},
+    {time: 82.24, text: "再喊一遍我的名字"},
+    {time: 84.68, text: "掌天神武"},
+    {time: 98.96, text: "逆魔古刹 逆魔的香火不断"},
+    {time: 102.12, text: "禁地魔穴 一步一个心跳"},
+    {time: 105.4, text: "黑暗轮回 黑得伸手不见掌"},
+    {time: 108.48, text: "利爪魔闪电魔 专挑落单的下手"},
+    {time: 111.48, text: "法师诱惑之光 一道白光闪"},
+    {time: 114.28, text: "机关巨兽铜锤手 排队给我当保镖"},
+    {time: 117.96, text: "战士烈火呼一声 空气都在烧"},
+    {time: 121.24, text: "道士神兽一开吼 毒符贴满妖魔腰"},
+    {time: 124.88, text: "通天九层 通天教主"},
+    {time: 126.48, text: "铁血魔城 铁血魔王"},
+    {time: 128.12, text: "炼狱倒计时 分秒催命响"},
+    {time: 130.92, text: "魔王就在尽头 你敢不敢闯"},
+    {time: 134.16, text: "火墙铺满地 雷电劈开天"},
+    {time: 137.04, text: "冰咆哮冻住场 魔法盾硬扛"},
+    {time: 139.88, text: "难度越高 兄弟越狂"},
+    {time: 144.28, text: "掌天神武 越战越亮"},
+    {time: 154.08, text: "掌天神武 掌天神武"},
+    {time: 157.32, text: "一刀开天 谁敢挡我路"},
+    {time: 160.56, text: "掌天神武 掌天神武"},
+    {time: 163.44, text: "通天九层 铁血魔城 一路杀出"},
+    {time: 167.04, text: "掌天神武 掌天神武"},
+    {time: 170, text: "那年那夜那兄弟 一个都不许输"},
+    {time: 173.16, text: "今晚八点 中州集合 战鼓擂如雷"},
+    {time: 176.44, text: "再喊一遍我的名字 掌天神武"},
+    {time: 182.84, text: "青春不散场 服务器不落幕"},
+    {time: 190, text: "掌天神武 掌天神武"},
+    {time: 198.96, text: "(尾奏)"}
+];
+
+var lastLrcIdx = -1;
+function setLrcText(txt){
+    /* 长句从中点折成均衡两行，避免末尾只剩一两个字；短句单行居中 */
+    var n = txt.length;
+    if (n > 10){   /* 110px 宽 / 11px 字约每行 10 字，超过就均衡折两行 */
+        var mid = Math.ceil(n / 2);
+        lrcTextNode.innerText = txt.substring(0, mid);
+        lrcTextNode.appendChild(document.createElement("br"));
+        lrcTextNode.appendChild(document.createTextNode(txt.substring(mid)));
+    } else {
+        lrcTextNode.innerText = txt;
+    }
+    lrcBar.className = "lrc-bar";
+    /* 实测是否折行，再决定单行/两行的垂直居中，避免长句被裁掉 */
+    var h = lrcTextNode.offsetHeight || 13;
+    lrcBar.className = "lrc-bar " + (h > 22 ? "two" : "one");
+}
+function hideLrc(){
+    lrcTextNode.innerText = "♪ 主题战歌";
+    lrcBar.className = "lrc-bar idle one";
+}
+function syncLyrics(){
+    var t;
+    if (!legacyAudio && typeof bgAudio.currentTime === "number"){
+        t = bgAudio.currentTime;
+    } else {
+        t = ((new Date()).getTime() - musicStart) / 1000;
+        if (t > LOOP_SEC) t = t % LOOP_SEC;
+    }
+    if (!isPlaying) t = -1;   /* 暂停 / 未播放：歌词格显示占位，公告照常滚动 */
+    if (t < 0){
+        if (lastLrcIdx === -2) return;
+        lastLrcIdx = -2;
+        hideLrc();
+        return;
+    }
+    var idx = 0;
+    for (var i = 0; i < lyricsData.length; i++){
+        if (lyricsData[i].time <= t) idx = i; else break;
+    }
+    if (idx === lastLrcIdx) return;
+    lastLrcIdx = idx;
+    setLrcText(lyricsData[idx].text);   /* 唱哪句显示哪句，静态不滚动 */
+}
+function updateMusicUI(){
+    if (isPlaying){
+        musicBtn.innerText = "♫";
+        musicBtn.className = "music-btn on";
+        musicBtn.title = "主题战歌播放中 · 点击暂停";
+    } else {
+        musicBtn.innerText = "♪";
+        musicBtn.className = "music-btn";
+        musicBtn.title = "播放主题战歌 · 点击开始";
+    }
+}
+function startMusic(){
+    if (userPaused || isPlaying) return;
+    try {
+        var p = bgAudio.play();
+        if (p && p.then){
+            p.then(function(){ isPlaying = true; updateMusicUI(); })["catch"](function(){ updateMusicUI(); });
+        } else {
+            isPlaying = true; updateMusicUI();
+        }
+    } catch (e) { updateMusicUI(); }
+}
+function toggleMusic(){
+    /* 阻止冒泡，避免点击按钮被页面其它处理器干扰 */
+    if (window.event) { try { window.event.cancelBubble = true; } catch (e) {} }
+    if (isPlaying){
+        try { bgAudio.pause(); } catch (e) {}
+        isPlaying = false;
+        userPaused = true;
+        lastLrcIdx = -1;
+        updateMusicUI();
+        hideLrc();
+    } else {
+        userPaused = false;
+        lastLrcIdx = -1;
+        startMusic();
+    }
+}
+/* 纯手动播放：没有自动播放，也不监听全局 click。只点 ♪ 按钮才开始/暂停 */
+var legacyAudio = !(bgAudio && typeof bgAudio.play === "function");
+/* 老内核 bgsound 兜底：没有 src 就不出声，首次点播放才注入地址 */
+var legacyEl = null;
+var LEGACY_SRC = "掌天神武主题曲.mp3";
+if (legacyAudio){
+    legacyEl = document.createElement("bgsound");
+    document.body.appendChild(legacyEl);
+}
+function legacySetPlaying(on){
+    if (!legacyEl) return;
+    try {
+        if (on){
+            if (legacyEl.parentNode) legacyEl.parentNode.removeChild(legacyEl);
+            legacyEl.src = LEGACY_SRC;
+            document.body.appendChild(legacyEl);
+        } else {
+            legacyEl.src = "";
+            if (legacyEl.parentNode) legacyEl.parentNode.removeChild(legacyEl);
+        }
+    } catch (e) {}
+}
+if (legacyAudio){
+    startMusic = function(){
+        if (userPaused || isPlaying) return;
+        legacySetPlaying(true);
+        isPlaying = true;
+        musicStart = (new Date()).getTime();
+        lastLrcIdx = -1;
+        updateMusicUI();
+    };
+    toggleMusic = function(){
+        if (isPlaying){
+            legacySetPlaying(false);
+            isPlaying = false;
+            userPaused = true;
+        } else {
+            userPaused = false;
+            startMusic();
+        }
+        updateMusicUI();
+        syncLyrics();
+    };
+}
+/* SRT 末句 212.96s 结束；老内核循环计时兜底用 */
+var LOOP_SEC = 212.96;
+var musicStart = (new Date()).getTime();
+
+/* 以音频真实状态为准，避免 play() 的 Promise 滞后导致按钮状态错位 */
+function onAudioState(){
+    if (!legacyAudio){
+        isPlaying = (!userPaused) && (!bgAudio.paused);
+        updateMusicUI();
+        if (!isPlaying){ lastLrcIdx = -2; hideLrc(); }
+        else { lastLrcIdx = -1; }
+    }
+}
+if (bgAudio && bgAudio.addEventListener){
+    bgAudio.addEventListener("playing", onAudioState, false);
+    bgAudio.addEventListener("pause", onAudioState, false);
+}
+/* 纯手动：isPlaying 初始 false，页面加载不出声；点 ♪ 才开始 */
+updateMusicUI();
+syncLyrics();
+setInterval(syncLyrics, 400);
+/* 登录器刷新前显式停掉声音，避免「歌还在放、按钮却是未播放」的幽灵声音 */
+function stopAllMusic(){
+    isPlaying = false;
+    try { if (!legacyAudio && bgAudio) bgAudio.pause(); } catch (e) {}
+    try { legacySetPlaying(false); } catch (e1) {}
+    return;   /* 不返回字符串，避免 IE 弹出「确定要离开此页吗」确认框 */
+}
+window.onbeforeunload = stopAllMusic;
+window.onunload = stopAllMusic;
+</script>
+<script type="text/javascript">
+/* 公告无缝滚动：文案从歌词格右侧开始连续左滚，不再从窗口最右边慢慢飘进来 */
+var mqTrack = document.getElementById("mqTrack");
+var mqSeg1 = document.getElementById("mqSeg1");
+var mqBox = document.getElementById("mqNotice");
+/* 老 IE 里 width:100% 可能被超长 nowrap 内容顶开，用父格实测宽度钉死 */
+if (mqBox && mqBox.parentNode && mqBox.parentNode.clientWidth){
+    mqBox.style.width = mqBox.parentNode.clientWidth + "px";
+}
+var mqPaused = false;
+var mqPos = 0;
+var MQ_SPEED = 2;   /* 每次左移像素，调大 = 更快 */
+var MQ_TICK = 40;   /* 定时器间隔毫秒，调小 = 更快 */
+function mqPause(){ mqPaused = true; }
+function mqResume(){ mqPaused = false; }
+function mqStep(){
+    if (mqPaused || !mqTrack || !mqSeg1) return;
+    var w = mqSeg1.offsetWidth;
+    if (!w) return;
+    mqPos -= MQ_SPEED;
+    if (-mqPos >= w) mqPos += w;   /* 一份滚完立刻复位，第二份正好接上，无缝 */
+    mqTrack.style.marginLeft = mqPos + "px";
+}
+setInterval(mqStep, MQ_TICK);
+</script>
+<div class="soon-toast" id="soonToast">在线充值暂未开放 · 敬请期待</div>
+<script type="text/javascript">
+function showSoon(){
+    var el = document.getElementById("soonToast");
+    el.className = "soon-toast show";
+    if (window._soonTimer) clearTimeout(window._soonTimer);
+    window._soonTimer = setTimeout(function(){ el.className = "soon-toast"; }, 2600);
+    return false;
+}
+</script>
+</body>
+</html>
