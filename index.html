@@ -703,7 +703,8 @@ section.content {
   --text:var(--paper-text);
   --muted:var(--paper-muted);
   color:var(--paper-text);
-  background:radial-gradient(ellipse at 70% 35%,#fff9ee,transparent 60%),var(--paper)
+  background-color:var(--paper);
+  background-image:radial-gradient(ellipse at 70% 35%,#fff9ee,transparent 60%)
 }
 
 .section-wine {
@@ -824,7 +825,7 @@ section.content {
 .class-card {
   position:relative;
   min-height:580px;
-  animation:stageIn .7s both
+  animation:stageInSlide .7s both
 }
 
 .profession-art {
@@ -921,6 +922,15 @@ section.content {
   z-index:3;
   text-align:center;
   padding:12px 0 18px
+}
+
+@keyframes stageInSlide {
+  from {
+    transform:translateX(14px)
+  }
+  to {
+    transform:none
+  }
 }
 
 @keyframes stageIn {
@@ -1209,7 +1219,7 @@ section.content {
 }
 
 .scene-placeholder {
-  aspect-ratio:21/9;
+  min-height:180px;
   display:flex;
   flex-direction:column;
   align-items:center;
@@ -2808,8 +2818,8 @@ footer {
 <section class="content section-wine" id="gallery"><div class="wrap">
 <div class="sec-head gallery-head reveal"><div class="sec-tag">叁 · 游戏实景</div><h2 class="sec-title">眼见，方为传世</h2><p class="sec-desc">地图与角色实录，记录来自游戏内的真实画面。<br>以下均为游戏内实景，眼见方为传世。</p></div>
 <div class="gallery-stage"><div class="gallery-grid">
-<figure class="scene-slot" id="scene-1" role="tabpanel" aria-labelledby="scene-tab-1" tabindex="0"><div class="scene-placeholder" style="aspect-ratio:16/9"><img src="scene-zhongzhou.png" alt="中州地图实景" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"></div><figcaption><strong>经典地图 · 中州</strong><small>实景展示 / 01</small></figcaption></figure>
-<figure class="scene-slot" id="scene-2" role="tabpanel" aria-labelledby="scene-tab-2" tabindex="0" hidden><div class="scene-placeholder"><img src="scene-classes.png" alt="战法道三职业实景" loading="lazy" style="display:block;width:100%;height:100%;object-fit:cover"></div><figcaption><strong>角色风采 · 战法道</strong><small>实景展示 / 02</small></figcaption></figure>
+<figure class="scene-slot" id="scene-1" role="tabpanel" aria-labelledby="scene-tab-1" tabindex="0"><div class="scene-placeholder"><img src="scene-zhongzhou.png" alt="中州地图实景" loading="lazy" style="display:block;width:100%;height:auto"></div><figcaption><strong>经典地图 · 中州</strong><small>实景展示 / 01</small></figcaption></figure>
+<figure class="scene-slot" id="scene-2" role="tabpanel" aria-labelledby="scene-tab-2" tabindex="0" hidden><div class="scene-placeholder"><img src="scene-classes.png" alt="战法道三职业实景" loading="lazy" style="display:block;width:100%;height:auto"></div><figcaption><strong>角色风采 · 战法道</strong><small>实景展示 / 02</small></figcaption></figure>
 </div><div class="gallery-tabs" role="tablist" aria-label="查看实景分类"><button class="gallery-tab" id="scene-tab-1" role="tab" aria-selected="true" aria-controls="scene-1">经典地图</button><button class="gallery-tab" id="scene-tab-2" role="tab" aria-selected="false" aria-controls="scene-2" tabindex="-1">角色风采</button></div></div>
 <p class="gallery-note">以上均为游戏内实景画面，实际效果以游戏内为准。</p>
 <div class="siege-callout reveal" id="siege"><div><div class="sec-tag">旗指沙城</div><h3>沙城争霸 · 热血再续</h3><p>重温行会争锋的经典战场。攻城时间暂未确定，具体安排后续公布，敬请期待。</p></div><div class="siege-actions"><span class="status-pill">攻城时间 · 待定</span></div></div>
