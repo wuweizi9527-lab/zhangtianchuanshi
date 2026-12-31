@@ -3,509 +3,542 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-<title>&#x767B;&#x5F55;&#x5668;&#x516C;&#x544A;</title>
+<title>登录器公告</title>
 <style>
-/*              (578x283)          */
+/* 公告窗口尺寸：578x283 */
 html, body {
-    margin: 0;
-    padding: 0;
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
 }
+
 body {
-    width: 578px;
-    height: 283px;
-    background-color: #07030a;
-    font-size: 14px;
-    color: #e8d5b0;
-    font-family: "  ", Arial;
+  width: 578px;
+  height: 283px;
+  background-color: #07030a;
+  font-size: 14px;
+  color: #e8d5b0;
+  font-family: "Microsoft YaHei", Arial, sans-serif;
 }
+
 a:link, a:active, a:visited { color: #d8b06a; text-decoration: none; }
 a:hover { color: #ffe9b0; text-decoration: underline; }
 
-/*             /       */
-.style28 { color: #f5ead4; }
-.style29 { color: #f5ead4; }
-.STYLE40 { color: #f5ead4; }
+/* 文字颜色 */
+.style28, .style29, .STYLE40 { color: #f5ead4; }
 .STYLE41 { color: #c8a052; }
 .STYLE43 { font-weight: bold; color: #ffcc66; }
 .STYLE46 { font-weight: bold; color: #ff5555; }
 .STYLE51 { color: #ff6a6a; }
 
-/*         +        */
+/* 整体表格布局 */
 .wrap {
-    width: 100%;
-    height: 283px;
-    border-collapse: collapse;
-    table-layout: fixed;
-    background-color: #07030a;
+  width: 100%;
+  height: 283px;
+  border-collapse: collapse;
+  table-layout: fixed;
+  background-color: #07030a;
 }
+
 .wrap > tbody > tr > td { padding: 0; }
 
-/*   %E6%8E%8C%E5%A4%A9%E7%A5%9E%E6%AD%A6%2E%70%6E%67 758x1344    283px     = 160px            */
+/* 左侧立绘 login-portrait.png：原图 758x1344，按 283px 高等比缩放到 160px 宽 */
 .pic {
-    width: 160px;
-    text-align: center;
-    vertical-align: top;
-    padding: 0;
-}
-.pic img {
-    display: block;
-    position: relative;   /* z-index      IE               */
-    z-index: 2;
-    width: 160px;
-    height: 283px;
+  width: 160px;
+  text-align: center;
+  vertical-align: top;
+  padding: 0;
 }
 
-/*    9         +                      */
+.pic img {
+  display: block;
+  position: relative;   /* 兼容旧内核的 z-index 层级 */
+  z-index: 2;
+  width: 160px;
+  height: 283px;
+}
+
+/* 右侧公告列表 + 底部跑马灯 */
 .wrap > tbody > tr > td.info {
-    vertical-align: top;
-    padding: 0 4px 0 12px;   /*        12px        */
+  vertical-align: top;
+  padding: 0 4px 0 12px;
 }
+
 .list {
-    width: 100%;
-    border-collapse: collapse;
-    border-spacing: 0;
-    table-layout: auto;
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: auto;
 }
+
 .list > tbody > tr > td { padding: 0; }
+
 .row {
-    height: 28px;
-    line-height: 28px;
-    font-size: 14px;
-    white-space: nowrap;
-    vertical-align: middle;
-    padding: 0;
+  height: 28px;
+  line-height: 28px;
+  font-size: 14px;
+  white-space: nowrap;
+  vertical-align: middle;
+  padding: 0;
 }
+
 .row img.bullet { width: 8px; height: 8px; vertical-align: middle; margin-right: 4px; }
 .row img.tag   { width: 26px; height: 14px; vertical-align: middle; margin-left: 4px; }
 
-/*             index.html   toast            */
+/* 与 index.html 一致的“暂未开放”提示 */
 .soon-toast {
-    position: absolute;
-    left: 50%;
-    bottom: 34px;
-    margin-left: -100px;
-    width: 200px;
-    display: none;
-    z-index: 99;
-    background-color: #2a0f14;
-    border: 1px solid #d4af37;
-    color: #f2d98a;
-    font-size: 12px;
-    line-height: 17px;
-    text-align: center;
-    padding: 7px 9px;
+  position: absolute;
+  left: 50%;
+  bottom: 34px;
+  margin-left: -100px;
+  width: 200px;
+  display: none;
+  z-index: 99;
+  background-color: #2a0f14;
+  border: 1px solid #d4af37;
+  color: #f2d98a;
+  font-size: 12px;
+  line-height: 17px;
+  text-align: center;
+  padding: 7px 9px;
 }
+
 .soon-toast.show { display: block; }
 
-/*        31px   9     x28px + 31px = 283px       */
+/* 底部 31px：9 行 × 28px + 31px = 283px */
 .t-mq {
-    height: 31px;
-    line-height: 31px;
-    border-top: 1px solid #4a2a20;
-    text-align: center;
-}
-.t-mq td {
-    height: 31px;
-    line-height: 31px;
-    padding: 0;
-    font-size: 0;
-}
-/*                                  */
-.mq-box {
-    display: block;
-    position: relative;   /*      IE   overflow:hidden             */
-    zoom: 1;              /*    hasLayout IE6/7        */
-    width: 100%;
-    height: 31px;
-    line-height: 31px;
-    overflow: hidden;
-    white-space: nowrap;
-    font-size: 14px;
-    color: #f5ead4;
-}
-.mq-track {
-    display: block;
-    margin-left: 0;       /*   margin             IE       */
-    white-space: nowrap;
-}
-.mq-seg {
-    display: inline-block;
-    white-space: nowrap;
-    padding-right: 48px;   /*           */
+  height: 31px;
+  line-height: 31px;
+  border-top: 1px solid #4a2a20;
+  text-align: center;
 }
 
-/*                                      */
+.t-mq td {
+  height: 31px;
+  line-height: 31px;
+  padding: 0;
+  font-size: 0;
+}
+
+/* 跑马灯 */
+.mq-box {
+  display: block;
+  position: relative;   /* 兼容 IE 的 overflow:hidden */
+  zoom: 1;              /* 触发 IE6/7 hasLayout */
+  width: 100%;
+  height: 31px;
+  line-height: 31px;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #f5ead4;
+}
+
+.mq-track {
+  display: block;
+  margin-left: 0;
+  white-space: nowrap;
+}
+
+.mq-seg {
+  display: inline-block;
+  white-space: nowrap;
+  padding-right: 48px;
+}
+
+/* 底栏：左侧歌词格 + 右侧跑马灯 */
 .bottom-row {
-    width: 100%;
-    border-collapse: collapse;
-    border-spacing: 0;
-    table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  table-layout: fixed;
 }
+
 .bottom-row td {
-    height: 31px;
-    line-height: 31px;
-    padding: 0;
-    font-size: 0;
-    vertical-align: top;
+  height: 31px;
+  line-height: 31px;
+  padding: 0;
+  font-size: 0;
+  vertical-align: top;
 }
+
 .bottom-row td.lrc-cell {
-    width: 110px;
-    background-color: #160a0e;
-    border-right: 1px solid #4a2a20;
-    text-align: center;
-    vertical-align: middle;
-    overflow: hidden;
+  width: 110px;
+  background-color: #160a0e;
+  border-right: 1px solid #4a2a20;
+  text-align: center;
+  vertical-align: middle;
+  overflow: hidden;
 }
-.bottom-row td.mq-cell { overflow: hidden; }   /*   IE     */
-/*    11px                       */
+
+.bottom-row td.mq-cell { overflow: hidden; }
+
+/* 11px 字号歌词，两行时垂直居中 */
 .lrc-bar {
-    display: block;
-    position: relative;   /*                  */
-    z-index: 3;
-    width: 110px;
-    overflow: hidden;
-    color: #ffcc66;
-    font-size: 11px;
-    line-height: 13px;
-    text-align: center;
+  display: block;
+  position: relative;
+  z-index: 3;
+  width: 110px;
+  overflow: hidden;
+  color: #ffcc66;
+  font-size: 11px;
+  line-height: 13px;
+  text-align: center;
 }
+
 .lrc-bar span { display: block; line-height: 13px; }
-.lrc-bar.one span { line-height: 31px; }  /*      31px        */
-.lrc-bar.two  { padding-top: 2px; }    /*    26px      2px */
-.lrc-bar.idle { color: #8a6a3a; }      /*           */
-/*                   */
+.lrc-bar.one span { line-height: 31px; }
+.lrc-bar.two { padding-top: 2px; }
+.lrc-bar.idle { color: #8a6a3a; }
+
+/* 左上角手动播放按钮 */
 .music-btn {
-    position: absolute;
-    left: 3px;
-    top: 3px;
-    width: 22px;
-    height: 22px;
-    line-height: 20px;
-    text-align: center;
-    cursor: pointer;
-    font-size: 14px;
-    font-family: Arial, "  ";
-    color: #8a6a3a;
-    background-color: #1a0f0a;
-    border: 1px solid #6b4a20;
-    z-index: 10;
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  text-align: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  color: #8a6a3a;
+  background-color: #1a0f0a;
+  border: 1px solid #6b4a20;
+  z-index: 10;
 }
+
 .music-btn.on {
-    color: #ffcc66;
-    border-color: #d4af37;
-    background-color: #3a2208;
+  color: #ffcc66;
+  border-color: #d4af37;
+  background-color: #3a2208;
 }
 </style>
 </head>
 <body oncontextmenu="return false;" onselectstart="return false;" scroll="no" style="position:relative;">
 
-<div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="&#x64AD;&#x653E;&#x4E3B;&#x9898;&#x6218;&#x6B4C;">&#x266A;</div>
+<div class="music-btn" id="musicBtn" onclick="toggleMusic()" title="播放主题战歌">♪</div>
+
 <table class="wrap">
   <tbody>
-  <tr>
-    <td class="pic"><img src="%E6%8E%8C%E5%A4%A9%E7%A5%9E%E6%AD%A6%2E%70%6E%67" border="0" alt=""></td>
-
-    <td class="info">
-      <table class="list" cellspacing="0" cellpadding="0">
-        <tbody>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="style28">&#x65B0;&#x533A;:<span class="STYLE43">&#x638C;&#x5929;&#x4F20;&#x4E16; &#x5C01;&#x6D4B;&#x4E2D;</span></span></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="STYLE40">&#x6BD4;&#x4F8B;:<span class="STYLE46">1:1 &#x4E0D;&#x8C08;&#x6BD4;&#x4F8B;&#x514D;&#x5F00;&#x5C0A;&#x53E3;</span></span></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <font color="#FFFFFF">&#x590D;&#x53E4;&#x4F20;&#x4E16; </font><font color="#FF69B4">&#x957F;&#x4E45;&#x8010;&#x73A9; &#x7EDD;&#x5BF9;&#x72EC;&#x5BB6;</font></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <a href="javascript:void(0)" onclick="return showSoon()">&#x70B9;&#x51FB;&#x8FDB;&#x5165;&#x5728;&#x7EBF;&#x5145;&#x503C;&#x5143;&#x5B9D;</a><img class="tag" src="Link/New.gif" alt=""></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="style28">&#x5F53;&#x524D;&#x72B6;&#x6001;:<span class="STYLE41">&#x5C01;&#x6D4B;&#x8FDB;&#x884C;&#x4E2D; &#x656C;&#x8BF7;&#x671F;&#x5F85;</span></span></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> &#x91CD;&#x56DE;&#x4F20;&#x4E16; &#x71C3;&#x70E7;&#x6FC0;&#x60C5; <img class="tag" src="Link/New.gif" alt=""></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> <span class="STYLE41">&#x590D;&#x53E4;&#x73A9;&#x6CD5;.&#x516C;&#x5E73;&#x516C;&#x6B63;</span> <img class="tag" src="Link/New.gif" alt=""></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> &#x8B66;&#x544A;:&#x4F7F;&#x7528;&#x8F85;&#x52A9;&#x4E00;&#x5F8B;&#x5C01;&#x53F7;<img class="tag" src="Link/New.gif" alt=""></td>
-        </tr>
-        <tr>
-          <td class="row"><img class="bullet" src="Link/3.gif" alt=""> &#x5B89;&#x5168;&#x65E0;&#x6BD2; &#x8BEF;&#x62A5;&#x8BF7;&#x5FFD;&#x7565;<img class="tag" src="Link/New.gif" alt=""></td>
-        </tr>
-        <tr class="t-mq">
-          <td align="center" valign="middle">
-            <table class="bottom-row" cellspacing="0" cellpadding="0" border="0">
-              <tbody><tr>
-                <td class="lrc-cell" valign="middle"><div class="lrc-bar idle one" id="lrcBar"><span id="lrcText">&#x266A; &#x4E3B;&#x9898;&#x6218;&#x6B4C;</span></div></td>
-                <td class="mq-cell" align="center" valign="middle"><div class="mq-box" id="mqNotice" onmouseover="mqPause()" onmouseout="mqResume()"><div class="mq-track" id="mqTrack"><span class="mq-seg" id="mqSeg1"><span class="style29">&#x3010;&#x516C;&#x544A;&#x3011;:<span class="style28">&#x638C;&#x5929;&#x4F20;&#x4E16; &#xB7; &#x5C01;&#x6D4B;&#x8FDB;&#x884C;&#x4E2D; &#x7EDD;&#x5BF9;&#x516C;&#x5E73; &#x6C38;&#x4E0D;&#x5173;&#x95ED; &#x7EDD;&#x5BF9;&#x4EBA;&#x6C14; &#x7EDD;&#x5BF9;&#x6FC0;&#x60C5;......</span></span></span><span class="mq-seg"><span class="style29">&#x3010;&#x516C;&#x544A;&#x3011;:<span class="style28">&#x638C;&#x5929;&#x4F20;&#x4E16; &#xB7; &#x5C01;&#x6D4B;&#x8FDB;&#x884C;&#x4E2D; &#x7EDD;&#x5BF9;&#x516C;&#x5E73; &#x6C38;&#x4E0D;&#x5173;&#x95ED; &#x7EDD;&#x5BF9;&#x4EBA;&#x6C14; &#x7EDD;&#x5BF9;&#x6FC0;&#x60C5;......</span></span></span></div></div></td>
-              </tr></tbody>
-            </table>
-          </td>
-        </tr>
-        </tbody>
-      </table>
-    </td>
-  </tr>
+    <tr>
+      <td class="pic"><img src="login-portrait.png" border="0" alt="掌天神武"></td>
+      <td class="info">
+        <table class="list" cellspacing="0" cellpadding="0">
+          <tbody>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> <span class="style28">新区:<span class="STYLE43">掌天传世 封测中</span></span></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> <span class="STYLE40">比例:<span class="STYLE46">1:1 不谈比例免开尊口</span></span></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> <font color="#FFFFFF">复古传世 </font><font color="#FF69B4">长久耐玩 绝对独家</font></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> <a href="javascript:void(0)" onclick="return showSoon()">点击在线充值元宝</a><img class="tag" src="Link/tag-new.gif" alt=""></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> <span class="style28">当前状态:<span class="STYLE41">封测进行中 敬请期待</span></span></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> 重回传世 燃烧激情 <img class="tag" src="Link/tag-new.gif" alt=""></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> <span class="STYLE41">复古玩法.公平公正</span> <img class="tag" src="Link/tag-new.gif" alt=""></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> 警告:使用辅助一律封号<img class="tag" src="Link/tag-new.gif" alt=""></td></tr>
+            <tr><td class="row"><img class="bullet" src="Link/bullet.gif" alt=""> 安全无毒 误报请忽略<img class="tag" src="Link/tag-new.gif" alt=""></td></tr>
+            <tr class="t-mq">
+              <td align="center" valign="middle">
+                <table class="bottom-row" cellspacing="0" cellpadding="0" border="0">
+                  <tbody>
+                    <tr>
+                      <td class="lrc-cell" valign="middle"><div class="lrc-bar idle one" id="lrcBar"><span id="lrcText">♪ 主题战歌</span></div></td>
+                      <td class="mq-cell" align="center" valign="middle">
+                        <div class="mq-box" id="mqNotice" onmouseover="mqPause()" onmouseout="mqResume()">
+                          <div class="mq-track" id="mqTrack">
+                            <span class="mq-seg" id="mqSeg1"><span class="style29">【公告】:<span class="style28">掌天传世 · 封测进行中 绝对公平 永不关闭 绝对人气 绝对激情......</span></span></span>
+                            <span class="mq-seg"><span class="style29">【公告】:<span class="style28">掌天传世 · 封测进行中 绝对公平 永不关闭 绝对人气 绝对激情......</span></span></span>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
   </tbody>
 </table>
-<!-- &#x7EAF;&#x624B;&#x52A8;&#x64AD;&#x653E;&#xFF1A;&#x9875;&#x9762;&#x52A0;&#x8F7D;&#x540E;&#x5B8C;&#x5168;&#x4E0D;&#x51FA;&#x58F0;&#xFF0C;&#x53EA;&#x6709;&#x70B9; &#x266A; &#x6309;&#x94AE;&#x624D;&#x5F00;&#x59CB; -->
-<audio id="bgMusic" src="%E6%8E%8C%E5%A4%A9%E7%A5%9E%E6%AD%A6%E4%B8%BB%E9%A2%98%E6%9B%B2%2E%6D%70%33" loop preload="auto"></audio>
+
+<!-- 纯手动播放：页面加载后完全不出声，只有点 ♪ 按钮才开始 -->
+<audio id="bgMusic" src="theme-song.mp3" loop preload="auto"></audio>
+
 <script type="text/javascript">
 var bgAudio = document.getElementById("bgMusic");
 var musicBtn = document.getElementById("musicBtn");
 var lrcBar = document.getElementById("lrcBar");
 var lrcTextNode = document.getElementById("lrcText");
 var isPlaying = false;
-var userPaused = false;   /*                         */
-/*          SRT           index.html    */
+var userPaused = false;   /* 手动暂停后不再自动恢复 */
+var loopSec = 212.96;     /* SRT 总时长 */
+var musicStart = (new Date()).getTime();
+
+/* 歌词时间轴，与 index.html 同源 */
 var lyricsData = [
-    {time: 0, text: "(\u524D\u594F)"},
-    {time: 15, text: "\u62E8\u53F7\u97F3\u54CD\u4E86 \u5144\u5F1F\u4E0A\u7EBF\u4E86"},
-    {time: 17.92, text: "\u638C\u5929\u795E\u6B66 \u5F00\u5929"},
-    {time: 21.12, text: "\u6728\u5251\u5E03\u8863 \u843D\u971E\u5C9B\u7684\u6D77\u98CE"},
-    {time: 24, text: "\u4E00\u628A\u706B\u7403 \u70E7\u7EA2\u5E74\u5C11\u7684\u68A6"},
-    {time: 27.12, text: "\u7F51\u5427\u7684\u706F \u7167\u7740\u901A\u5BB5\u7684\u8138"},
-    {time: 30.32, text: "\u4E2D\u5DDE\u57CE\u95E8\u53E3 \u8C01\u5728\u558A\u6211\u540D"},
-    {time: 33.96, text: "\u5C38\u738B\u6BBF\u7684\u5C38\u738B \u62D6\u7740\u94C1\u94FE\u54CD"},
-    {time: 37.2, text: "\u5C06\u519B\u6BBF\u7684\u5C38\u9738 \u4E00\u543C\u9707\u584C\u6881"},
-    {time: 40.44, text: "\u673A\u5173\u6D1E\u7684\u5DE8\u517D \u5B88\u7740\u9752\u94DC\u95E8"},
-    {time: 43.32, text: "\u8FDB\u56FE\u5BB9\u6613 \u51FA\u53BB\u5168\u9760\u547D\u786C\u625B"},
-    {time: 46.16, text: "\u7EA2\u540D\u6015\u4EC0\u4E48 \u7206\u4E86\u88C5\u5907\u518D\u6253"},
-    {time: 52.64, text: "\u6253\u4E0D\u8FC7\u5C31\u6447\u4EBA \u6EE1\u5C4F\u90FD\u662F\u5144\u5F1F\u554A"},
-    {time: 59.92, text: "\u638C\u5929\u795E\u6B66 \u638C\u5929\u795E\u6B66"},
-    {time: 63.2, text: "\u4E00\u5200\u5F00\u5929 \u8C01\u6562\u6321\u6211\u8DEF"},
-    {time: 66.4, text: "\u638C\u5929\u795E\u6B66 \u638C\u5929\u795E\u6B66"},
-    {time: 69.28, text: "\u901A\u5929\u4E5D\u5C42 \u94C1\u8840\u9B54\u57CE \u4E00\u8DEF\u6740\u51FA"},
-    {time: 72.88, text: "\u638C\u5929\u795E\u6B66 \u638C\u5929\u795E\u6B66"},
-    {time: 75.76, text: "\u90A3\u5E74\u90A3\u591C\u90A3\u5144\u5F1F \u4E00\u4E2A\u90FD\u4E0D\u8BB8\u8F93"},
-    {time: 79, text: "\u4ECA\u665A\u516B\u70B9 \u4E2D\u5DDE\u96C6\u5408 \u6218\u9F13\u64C2\u5982\u96F7"},
-    {time: 82.24, text: "\u518D\u558A\u4E00\u904D\u6211\u7684\u540D\u5B57"},
-    {time: 84.68, text: "\u638C\u5929\u795E\u6B66"},
-    {time: 98.96, text: "\u9006\u9B54\u53E4\u5239 \u9006\u9B54\u7684\u9999\u706B\u4E0D\u65AD"},
-    {time: 102.12, text: "\u7981\u5730\u9B54\u7A74 \u4E00\u6B65\u4E00\u4E2A\u5FC3\u8DF3"},
-    {time: 105.4, text: "\u9ED1\u6697\u8F6E\u56DE \u9ED1\u5F97\u4F38\u624B\u4E0D\u89C1\u638C"},
-    {time: 108.48, text: "\u5229\u722A\u9B54\u95EA\u7535\u9B54 \u4E13\u6311\u843D\u5355\u7684\u4E0B\u624B"},
-    {time: 111.48, text: "\u6CD5\u5E08\u8BF1\u60D1\u4E4B\u5149 \u4E00\u9053\u767D\u5149\u95EA"},
-    {time: 114.28, text: "\u673A\u5173\u5DE8\u517D\u94DC\u9524\u624B \u6392\u961F\u7ED9\u6211\u5F53\u4FDD\u9556"},
-    {time: 117.96, text: "\u6218\u58EB\u70C8\u706B\u547C\u4E00\u58F0 \u7A7A\u6C14\u90FD\u5728\u70E7"},
-    {time: 121.24, text: "\u9053\u58EB\u795E\u517D\u4E00\u5F00\u543C \u6BD2\u7B26\u8D34\u6EE1\u5996\u9B54\u8170"},
-    {time: 124.88, text: "\u901A\u5929\u4E5D\u5C42 \u901A\u5929\u6559\u4E3B"},
-    {time: 126.48, text: "\u94C1\u8840\u9B54\u57CE \u94C1\u8840\u9B54\u738B"},
-    {time: 128.12, text: "\u70BC\u72F1\u5012\u8BA1\u65F6 \u5206\u79D2\u50AC\u547D\u54CD"},
-    {time: 130.92, text: "\u9B54\u738B\u5C31\u5728\u5C3D\u5934 \u4F60\u6562\u4E0D\u6562\u95EF"},
-    {time: 134.16, text: "\u706B\u5899\u94FA\u6EE1\u5730 \u96F7\u7535\u5288\u5F00\u5929"},
-    {time: 137.04, text: "\u51B0\u5486\u54EE\u51BB\u4F4F\u573A \u9B54\u6CD5\u76FE\u786C\u625B"},
-    {time: 139.88, text: "\u96BE\u5EA6\u8D8A\u9AD8 \u5144\u5F1F\u8D8A\u72C2"},
-    {time: 144.28, text: "\u638C\u5929\u795E\u6B66 \u8D8A\u6218\u8D8A\u4EAE"},
-    {time: 154.08, text: "\u638C\u5929\u795E\u6B66 \u638C\u5929\u795E\u6B66"},
-    {time: 157.32, text: "\u4E00\u5200\u5F00\u5929 \u8C01\u6562\u6321\u6211\u8DEF"},
-    {time: 160.56, text: "\u638C\u5929\u795E\u6B66 \u638C\u5929\u795E\u6B66"},
-    {time: 163.44, text: "\u901A\u5929\u4E5D\u5C42 \u94C1\u8840\u9B54\u57CE \u4E00\u8DEF\u6740\u51FA"},
-    {time: 167.04, text: "\u638C\u5929\u795E\u6B66 \u638C\u5929\u795E\u6B66"},
-    {time: 170, text: "\u90A3\u5E74\u90A3\u591C\u90A3\u5144\u5F1F \u4E00\u4E2A\u90FD\u4E0D\u8BB8\u8F93"},
-    {time: 173.16, text: "\u4ECA\u665A\u516B\u70B9 \u4E2D\u5DDE\u96C6\u5408 \u6218\u9F13\u64C2\u5982\u96F7"},
-    {time: 176.44, text: "\u518D\u558A\u4E00\u904D\u6211\u7684\u540D\u5B57 \u638C\u5929\u795E\u6B66"},
-    {time: 182.84, text: "\u9752\u6625\u4E0D\u6563\u573A \u670D\u52A1\u5668\u4E0D\u843D\u5E55"},
-    {time: 190, text: "\u638C\u5929\u795E\u6B66 \u638C\u5929\u795E\u6B66"},
-    {time: 198.96, text: "(\u5C3E\u594F)"}
+    {time: 0, text: "(前奏)"},
+    {time: 15, text: "拨号音响了 兄弟上线了"},
+    {time: 17.92, text: "掌天神武 开天"},
+    {time: 21.12, text: "木剑布衣 落霞岛的海风"},
+    {time: 24, text: "一把火球 烧红年少的梦"},
+    {time: 27.12, text: "网吧的灯 照着通宵的脸"},
+    {time: 30.32, text: "中州城门口 谁在喊我名"},
+    {time: 33.96, text: "尸王殿的尸王 拖着铁链响"},
+    {time: 37.2, text: "将军殿的尸霸 一吼震塌梁"},
+    {time: 40.44, text: "机关洞的巨兽 守着青铜门"},
+    {time: 43.32, text: "进图容易 出去全靠命硬扛"},
+    {time: 46.16, text: "红名怕什么 爆了装备再打"},
+    {time: 52.64, text: "打不过就摇人 满屏都是兄弟啊"},
+    {time: 59.92, text: "掌天神武 掌天神武"},
+    {time: 63.2, text: "一刀开天 谁敢挡我路"},
+    {time: 66.4, text: "掌天神武 掌天神武"},
+    {time: 69.28, text: "通天九层 铁血魔城 一路杀出"},
+    {time: 72.88, text: "掌天神武 掌天神武"},
+    {time: 75.76, text: "那年那夜那兄弟 一个都不许输"},
+    {time: 79, text: "今晚八点 中州集合 战鼓擂如雷"},
+    {time: 82.24, text: "再喊一遍我的名字"},
+    {time: 84.68, text: "掌天神武"},
+    {time: 98.96, text: "逆魔古刹 逆魔的香火不断"},
+    {time: 102.12, text: "禁地魔穴 一步一个心跳"},
+    {time: 105.4, text: "黑暗轮回 黑得伸手不见掌"},
+    {time: 108.48, text: "利爪魔闪电魔 专挑落单的下手"},
+    {time: 111.48, text: "法师诱惑之光 一道白光闪"},
+    {time: 114.28, text: "机关巨兽铜锤手 排队给我当保镖"},
+    {time: 117.96, text: "战士烈火呼一声 空气都在烧"},
+    {time: 121.24, text: "道士神兽一开吼 毒符贴满妖魔腰"},
+    {time: 124.88, text: "通天九层 通天教主"},
+    {time: 126.48, text: "铁血魔城 铁血魔王"},
+    {time: 128.12, text: "炼狱倒计时 分秒催命响"},
+    {time: 130.92, text: "魔王就在尽头 你敢不敢闯"},
+    {time: 134.16, text: "火墙铺满地 雷电劈开天"},
+    {time: 137.04, text: "冰咆哮冻住场 魔法盾硬扛"},
+    {time: 139.88, text: "难度越高 兄弟越狂"},
+    {time: 144.28, text: "掌天神武 越战越亮"},
+    {time: 154.08, text: "掌天神武 掌天神武"},
+    {time: 157.32, text: "一刀开天 谁敢挡我路"},
+    {time: 160.56, text: "掌天神武 掌天神武"},
+    {time: 163.44, text: "通天九层 铁血魔城 一路杀出"},
+    {time: 167.04, text: "掌天神武 掌天神武"},
+    {time: 170, text: "那年那夜那兄弟 一个都不许输"},
+    {time: 173.16, text: "今晚八点 中州集合 战鼓擂如雷"},
+    {time: 176.44, text: "再喊一遍我的名字 掌天神武"},
+    {time: 182.84, text: "青春不散场 服务器不落幕"},
+    {time: 190, text: "掌天神武 掌天神武"},
+    {time: 198.96, text: "(尾奏)"}
 ];
 
 var lastLrcIdx = -1;
-function setLrcText(txt){
-    /*                               */
-    var n = txt.length;
-    if (n > 10){   /* 110px   / 11px      10            */
-        var mid = Math.ceil(n / 2);
-        lrcTextNode.innerText = txt.substring(0, mid);
-        lrcTextNode.appendChild(document.createElement("br"));
-        lrcTextNode.appendChild(document.createTextNode(txt.substring(mid)));
-    } else {
-        lrcTextNode.innerText = txt;
-    }
-    lrcBar.className = "lrc-bar";
-    /*             /                */
-    var h = lrcTextNode.offsetHeight || 13;
-    lrcBar.className = "lrc-bar " + (h > 22 ? "two" : "one");
-}
-function hideLrc(){
-    lrcTextNode.innerText = "\u266A \u4E3B\u9898\u6218\u6B4C";
-    lrcBar.className = "lrc-bar idle one";
-}
-function syncLyrics(){
-    var t;
-    if (!legacyAudio && typeof bgAudio.currentTime === "number"){
-        t = bgAudio.currentTime;
-    } else {
-        t = ((new Date()).getTime() - musicStart) / 1000;
-        if (t > LOOP_SEC) t = t % LOOP_SEC;
-    }
-    if (!isPlaying) t = -1;   /*    /                    */
-    if (t < 0){
-        if (lastLrcIdx === -2) return;
-        lastLrcIdx = -2;
-        hideLrc();
-        return;
-    }
-    var idx = 0;
-    for (var i = 0; i < lyricsData.length; i++){
-        if (lyricsData[i].time <= t) idx = i; else break;
-    }
-    if (idx === lastLrcIdx) return;
-    lastLrcIdx = idx;
-    setLrcText(lyricsData[idx].text);   /*               */
-}
-function updateMusicUI(){
-    if (isPlaying){
-        musicBtn.innerText = "\u266B";
-        musicBtn.className = "music-btn on";
-        musicBtn.title = "\u4E3B\u9898\u6218\u6B4C\u64AD\u653E\u4E2D \u00B7 \u70B9\u51FB\u6682\u505C";
-    } else {
-        musicBtn.innerText = "\u266A";
-        musicBtn.className = "music-btn";
-        musicBtn.title = "\u64AD\u653E\u4E3B\u9898\u6218\u6B4C \u00B7 \u70B9\u51FB\u5F00\u59CB";
-    }
-}
-function startMusic(){
-    if (userPaused || isPlaying) return;
-    try {
-        var p = bgAudio.play();
-        if (p && p.then){
-            p.then(function(){ isPlaying = true; updateMusicUI(); })["catch"](function(){ updateMusicUI(); });
-        } else {
-            isPlaying = true; updateMusicUI();
-        }
-    } catch (e) { updateMusicUI(); }
-}
-function toggleMusic(){
-    /*                       */
-    if (window.event) { try { window.event.cancelBubble = true; } catch (e) {} }
-    if (isPlaying){
-        try { bgAudio.pause(); } catch (e) {}
-        isPlaying = false;
-        userPaused = true;
-        lastLrcIdx = -1;
-        updateMusicUI();
-        hideLrc();
-    } else {
-        userPaused = false;
-        lastLrcIdx = -1;
-        startMusic();
-    }
-}
-/*                     click           /   */
-var legacyAudio = !(bgAudio && typeof bgAudio.play === "function");
-/*     bgsound       src                 */
-var legacyEl = null;
-var LEGACY_SRC = "%E6%8E%8C%E5%A4%A9%E7%A5%9E%E6%AD%A6%E4%B8%BB%E9%A2%98%E6%9B%B2%2E%6D%70%33";
-if (legacyAudio){
-    legacyEl = document.createElement("bgsound");
-    document.body.appendChild(legacyEl);
-}
-function legacySetPlaying(on){
-    if (!legacyEl) return;
-    try {
-        if (on){
-            if (legacyEl.parentNode) legacyEl.parentNode.removeChild(legacyEl);
-            legacyEl.src = LEGACY_SRC;
-            document.body.appendChild(legacyEl);
-        } else {
-            legacyEl.src = "";
-            if (legacyEl.parentNode) legacyEl.parentNode.removeChild(legacyEl);
-        }
-    } catch (e) {}
-}
-if (legacyAudio){
-    startMusic = function(){
-        if (userPaused || isPlaying) return;
-        legacySetPlaying(true);
-        isPlaying = true;
-        musicStart = (new Date()).getTime();
-        lastLrcIdx = -1;
-        updateMusicUI();
-    };
-    toggleMusic = function(){
-        if (isPlaying){
-            legacySetPlaying(false);
-            isPlaying = false;
-            userPaused = true;
-        } else {
-            userPaused = false;
-            startMusic();
-        }
-        updateMusicUI();
-        syncLyrics();
-    };
-}
-/* SRT    212.96s               */
-var LOOP_SEC = 212.96;
-var musicStart = (new Date()).getTime();
 
-/*              play()   Promise            */
-function onAudioState(){
-    if (!legacyAudio){
-        isPlaying = (!userPaused) && (!bgAudio.paused);
-        updateMusicUI();
-        if (!isPlaying){ lastLrcIdx = -2; hideLrc(); }
-        else { lastLrcIdx = -1; }
+function setLrcText(txt) {
+  /* 110px 宽 / 11px 字号，超过 10 字分两行 */
+  var n = txt.length;
+  if (n > 10) {
+    var mid = Math.ceil(n / 2);
+    lrcTextNode.innerText = txt.substring(0, mid);
+    lrcTextNode.appendChild(document.createElement("br"));
+    lrcTextNode.appendChild(document.createTextNode(txt.substring(mid)));
+  } else {
+    lrcTextNode.innerText = txt;
+  }
+  lrcBar.className = "lrc-bar";
+  /* 根据行高切换单行 / 双行样式 */
+  var h = lrcTextNode.offsetHeight || 13;
+  lrcBar.className = "lrc-bar " + (h > 22 ? "two" : "one");
+}
+
+function hideLrc() {
+  lrcTextNode.innerText = "♪ 主题战歌";
+  lrcBar.className = "lrc-bar idle one";
+}
+
+function syncLyrics() {
+  var t;
+  if (!legacyAudio && typeof bgAudio.currentTime === "number") {
+    t = bgAudio.currentTime;
+  } else {
+    t = ((new Date()).getTime() - musicStart) / 1000;
+    if (t > loopSec) t = t % loopSec;
+  }
+  if (!isPlaying) t = -1;   /* 停止时恢复默认文案 */
+  if (t < 0) {
+    if (lastLrcIdx === -2) return;
+    lastLrcIdx = -2;
+    hideLrc();
+    return;
+  }
+  var idx = 0;
+  for (var i = 0; i < lyricsData.length; i++) {
+    if (lyricsData[i].time <= t) idx = i; else break;
+  }
+  if (idx === lastLrcIdx) return;
+  lastLrcIdx = idx;
+  setLrcText(lyricsData[idx].text);
+}
+
+function updateMusicUI() {
+  if (isPlaying) {
+    musicBtn.innerText = "♫";
+    musicBtn.className = "music-btn on";
+    musicBtn.title = "主题战歌播放中 · 点击暂停";
+  } else {
+    musicBtn.innerText = "♪";
+    musicBtn.className = "music-btn";
+    musicBtn.title = "播放主题战歌 · 点击开始";
+  }
+}
+
+function startMusic() {
+  if (userPaused || isPlaying) return;
+  try {
+    var p = bgAudio.play();
+    if (p && p.then) {
+      p.then(function () { isPlaying = true; updateMusicUI(); })["catch"](function () { updateMusicUI(); });
+    } else {
+      isPlaying = true;
+      updateMusicUI();
     }
+  } catch (e) {
+    updateMusicUI();
+  }
 }
-if (bgAudio && bgAudio.addEventListener){
-    bgAudio.addEventListener("playing", onAudioState, false);
-    bgAudio.addEventListener("pause", onAudioState, false);
+
+function toggleMusic() {
+  if (window.event) {
+    try { window.event.cancelBubble = true; } catch (e) {}
+  }
+  if (isPlaying) {
+    try { bgAudio.pause(); } catch (e) {}
+    isPlaying = false;
+    userPaused = true;
+    lastLrcIdx = -1;
+    updateMusicUI();
+    hideLrc();
+  } else {
+    userPaused = false;
+    lastLrcIdx = -1;
+    startMusic();
+  }
 }
-/*     isPlaying    false                 */
+
+/* 老内核不支持 audio 时回退到 bgsound */
+var legacyAudio = !(bgAudio && typeof bgAudio.play === "function");
+var legacyEl = null;
+var LEGACY_SRC = "theme-song.mp3";
+if (legacyAudio) {
+  legacyEl = document.createElement("bgsound");
+  document.body.appendChild(legacyEl);
+}
+
+function legacySetPlaying(on) {
+  if (!legacyEl) return;
+  try {
+    if (on) {
+      if (legacyEl.parentNode) legacyEl.parentNode.removeChild(legacyEl);
+      legacyEl.src = LEGACY_SRC;
+      document.body.appendChild(legacyEl);
+    } else {
+      legacyEl.src = "";
+      if (legacyEl.parentNode) legacyEl.parentNode.removeChild(legacyEl);
+    }
+  } catch (e) {}
+}
+
+if (legacyAudio) {
+  startMusic = function () {
+    if (userPaused || isPlaying) return;
+    legacySetPlaying(true);
+    isPlaying = true;
+    musicStart = (new Date()).getTime();
+    lastLrcIdx = -1;
+    updateMusicUI();
+  };
+  toggleMusic = function () {
+    if (isPlaying) {
+      legacySetPlaying(false);
+      isPlaying = false;
+      userPaused = true;
+    } else {
+      userPaused = false;
+      startMusic();
+    }
+    updateMusicUI();
+    syncLyrics();
+  };
+}
+
+/* 兼容旧版 play() 不返回 Promise 的情况 */
+function onAudioState() {
+  if (!legacyAudio) {
+    isPlaying = (!userPaused) && (!bgAudio.paused);
+    updateMusicUI();
+    if (!isPlaying) { lastLrcIdx = -2; hideLrc(); }
+    else { lastLrcIdx = -1; }
+  }
+}
+
+if (bgAudio && bgAudio.addEventListener) {
+  bgAudio.addEventListener("playing", onAudioState, false);
+  bgAudio.addEventListener("pause", onAudioState, false);
+}
+
 updateMusicUI();
 syncLyrics();
 setInterval(syncLyrics, 400);
-/*                                    */
-function stopAllMusic(){
-    isPlaying = false;
-    try { if (!legacyAudio && bgAudio) bgAudio.pause(); } catch (e) {}
-    try { legacySetPlaying(false); } catch (e1) {}
-    return;   /*           IE                 */
+
+/* 窗口关闭时停止音乐，兼容 IE */
+function stopAllMusic() {
+  isPlaying = false;
+  try { if (!legacyAudio && bgAudio) bgAudio.pause(); } catch (e) {}
+  try { legacySetPlaying(false); } catch (e1) {}
+  return;
 }
 window.onbeforeunload = stopAllMusic;
 window.onunload = stopAllMusic;
 </script>
+
 <script type="text/javascript">
-/*                                     */
+/* 底部公告跑马灯 */
 var mqTrack = document.getElementById("mqTrack");
 var mqSeg1 = document.getElementById("mqSeg1");
 var mqBox = document.getElementById("mqNotice");
-/*   IE   width:100%       nowrap                */
-if (mqBox && mqBox.parentNode && mqBox.parentNode.clientWidth){
-    mqBox.style.width = mqBox.parentNode.clientWidth + "px";
+
+/* IE 下用固定宽度保证 nowrap 不换行 */
+if (mqBox && mqBox.parentNode && mqBox.parentNode.clientWidth) {
+  mqBox.style.width = mqBox.parentNode.clientWidth + "px";
 }
+
 var mqPaused = false;
 var mqPos = 0;
-var MQ_SPEED = 2;   /*           =    */
-var MQ_TICK = 40;   /*            =    */
-function mqPause(){ mqPaused = true; }
-function mqResume(){ mqPaused = false; }
-function mqStep(){
-    if (mqPaused || !mqTrack || !mqSeg1) return;
-    var w = mqSeg1.offsetWidth;
-    if (!w) return;
-    mqPos -= MQ_SPEED;
-    if (-mqPos >= w) mqPos += w;   /*                     */
-    mqTrack.style.marginLeft = mqPos + "px";
+var mqSpeed = 2;   /* 每帧移动像素 */
+var mqTick = 40;   /* 帧间隔毫秒 */
+
+function mqPause() { mqPaused = true; }
+function mqResume() { mqPaused = false; }
+
+function mqStep() {
+  if (mqPaused || !mqTrack || !mqSeg1) return;
+  var w = mqSeg1.offsetWidth;
+  if (!w) return;
+  mqPos -= mqSpeed;
+  if (-mqPos >= w) mqPos += w;   /* 单段走完即无缝循环 */
+  mqTrack.style.marginLeft = mqPos + "px";
 }
-setInterval(mqStep, MQ_TICK);
+
+setInterval(mqStep, mqTick);
 </script>
-<div class="soon-toast" id="soonToast">&#x5728;&#x7EBF;&#x5145;&#x503C;&#x6682;&#x672A;&#x5F00;&#x653E; &#xB7; &#x656C;&#x8BF7;&#x671F;&#x5F85;</div>
+
+<div class="soon-toast" id="soonToast">在线充值暂未开放 · 敬请期待</div>
+
 <script type="text/javascript">
-function showSoon(){
-    var el = document.getElementById("soonToast");
-    el.className = "soon-toast show";
-    if (window._soonTimer) clearTimeout(window._soonTimer);
-    window._soonTimer = setTimeout(function(){ el.className = "soon-toast"; }, 2600);
-    return false;
+function showSoon() {
+  var el = document.getElementById("soonToast");
+  el.className = "soon-toast show";
+  if (window._soonTimer) clearTimeout(window._soonTimer);
+  window._soonTimer = setTimeout(function () { el.className = "soon-toast"; }, 2600);
+  return false;
 }
 </script>
 </body>
